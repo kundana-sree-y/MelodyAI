@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MelodyAI | AI Music Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">♫</div>
+            <div>
+                <h1>Melody<span>AI</span></h1>
+                <p>CREATIVE SOUND STUDIO</p>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a class="nav-item active" href="/">
+                <span class="nav-icon">✦</span>
+                <span>Create Music</span>
+            </a>
+            <a class="nav-item" href="#generator">
+                <span class="nav-icon">♫</span>
+                <span>Music Studio</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <div class="note-icon">♪</div>
+                <h3>Your imagination.</h3>
+                <p>Our algorithm. Infinite melodies.</p>
+            </div>
+            <div class="sidebar-footer">
+                <span class="footer-dot"></span>
+                Procedural Music Engine
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="generator">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">WORKSPACE / <strong>CREATE</strong></span>
+            </div>
+            <div class="topbar-right">
+                <span class="engine-status">
+                    <span class="status-dot"></span>
+                    ENGINE READY
+                </span>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow"><span>✦</span> AI-POWERED MUSIC CREATION</span>
+                <h2>Create sounds.<br><span>Feel something.</span></h2>
+                <p>Turn your mood into music. Choose your sound, set your rhythm, and let MelodyAI compose something original.</p>
+            </div>
+
+            <div class="hero-art">
+                <div class="orb orb-one"></div>
+                <div class="orb orb-two"></div>
+                <div class="orb orb-three"></div>
+                <div class="orb-center">♫</div>
+                <div class="art-ring ring-one"></div>
+                <div class="art-ring ring-two"></div>
+            </div>
+        </section>
+
+        <section class="studio-card">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">01</span>
+                    <h3>Choose your mood</h3>
+                    <p>What should your music feel like?</p>
+                </div>
+            </div>
+
+            <div class="mood-grid">
+
+                <button class="mood-card selected" data-mood="Relaxed">
+                    <span class="mood-emoji">☁</span>
+                    <span class="mood-name">Relaxed</span>
+                    <span class="mood-desc">Peaceful & calm</span>
+                </button>
+
+                <button class="mood-card" data-mood="Happy">
+                    <span class="mood-emoji">☀</span>
+                    <span class="mood-name">Happy</span>
+                    <span class="mood-desc">Bright & joyful</span>
+                </button>
+
+                <button class="mood-card" data-mood="Dreamy">
+                    <span class="mood-emoji">✧</span>
+                    <span class="mood-name">Dreamy</span>
+                    <span class="mood-desc">Soft & magical</span>
+                </button>
+
+                <button class="mood-card" data-mood="Sad">
+                    <span class="mood-emoji">☾</span>
+                    <span class="mood-name">Sad</span>
+                    <span class="mood-desc">Deep & emotional</span>
+                </button>
+
+                <button class="mood-card" data-mood="Energetic">
+                    <span class="mood-emoji">⚡</span>
+                    <span class="mood-name">Energetic</span>
+                    <span class="mood-desc">Bold & lively</span>
+                </button>
+
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">02</span>
+                    <h3>Select a genre</h3>
+                    <p>Choose your musical direction.</p>
+                </div>
+            </div>
+
+            <div class="genre-grid">
+                <button class="genre-card selected" data-genre="Ambient">
+                    <span class="genre-symbol">◌</span>
+                    <span>Ambient</span>
+                </button>
+
+                <button class="genre-card" data-genre="Classical">
+                    <span class="genre-symbol">♬</span>
+                    <span>Classical</span>
+                </button>
+
+                <button class="genre-card" data-genre="Electronic">
+                    <span class="genre-symbol">⌁</span>
+                    <span>Electronic</span>
+                </button>
+
+                <button class="genre-card" data-genre="Jazz">
+                    <span class="genre-symbol">♩</span>
+                    <span>Jazz</span>
+                </button>
+
+                <button class="genre-card" data-genre="Cinematic">
+                    <span class="genre-symbol">✧</span>
+                    <span>Cinematic</span>
+                </button>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">03</span>
+                    <h3>Fine-tune your sound</h3>
+                    <p>Adjust the rhythm and length.</p>
+                </div>
+            </div>
+
+            <div class="controls-grid">
+
+                <div class="control-box">
+                    <div class="control-label">
+                        <label for="bpm">TEMPO</label>
+                        <span class="value-badge"><span id="bpmValue">85</span> BPM</span>
+                    </div>
+
+                    <input type="range" id="bpm" min="40" max="180" value="85">
+                    <div class="range-labels">
+                        <span>40 BPM</span>
+                        <span>180 BPM</span>
+                    </div>
+                </div>
+
+                <div class="control-box">
+                    <div class="control-label">
+                        <label for="duration">DURATION</label>
+                        <span class="value-badge"><span id="durationValue">30</span> SEC</span>
+                    </div>
+
+                    <input type="range" id="duration" min="10" max="60" step="5" value="30">
+                    <div class="range-labels">
+                        <span>10 sec</span>
+                        <span>60 sec</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="generate-btn" id="generateBtn">
+                <span class="generate-icon">✦</span>
+                <span id="generateText">Generate My Music</span>
+                <span class="generate-arrow">→</span>
+            </button>
+
+            <div class="loading-message hidden" id="loadingMessage">
+                <div class="loading-spinner"></div>
+                <span>Composing your original melody...</span>
+            </div>
+
+        </section>
+
+        <section class="result-card hidden" id="resultCard">
+
+            <div class="result-header">
+                <div>
+                    <span class="eyebrow result-eyebrow">✦ YOUR CREATION</span>
+                    <h3>Your music is ready.</h3>
+                    <p>A new composition, made just for this moment.</p>
+                </div>
+                <div class="result-badge">GENERATED</div>
+            </div>
+
+            <div class="track-card">
+
+                <div class="track-art">
+                    <div class="track-art-inner">♫</div>
+                    <div class="track-art-glow"></div>
+                </div>
+
+                <div class="track-info">
+                    <h4 id="trackTitle">Untitled Melody</h4>
+                    <p id="trackSubtitle">Original composition</p>
+
+                    <div class="track-tags">
+                        <span id="trackMood">Relaxed</span>
+                        <span id="trackGenre">Ambient</span>
+                        <span id="trackBpm">85 BPM</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="audio-player">
+                <audio id="audioPlayer" controls></audio>
+            </div>
+
+            <div class="result-actions">
+                <a id="downloadBtn" class="download-btn" download>
+                    <span>↓</span> Download WAV
+                </a>
+
+                <button class="regenerate-btn" id="regenerateBtn">
+                    <span>↻</span> Create another
+                </button>
+            </div>
+
+            <div class="generation-details" id="generationDetails"></div>
+
+        </section>
+
+        <footer class="main-footer">
+            <span>MELODYAI © 2026</span>
+            <span>MADE WITH <span class="heart">♥</span> & ALGORITHMS</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
